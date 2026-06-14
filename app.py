@@ -1,8 +1,12 @@
 from flask import Flask, request, jsonify
+from flask_cors import CORS
 import joblib
 import os
 
 app = Flask(__name__)
+
+# libera acesso do frontend
+CORS(app)
 
 # Carrega o modelo treinado
 modelo = joblib.load("modelo.pkl")
